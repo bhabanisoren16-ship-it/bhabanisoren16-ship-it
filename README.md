@@ -1,6 +1,6 @@
 <table width="100%">
 <tr>
-<td width="60%">
+<td width="55%">
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=poppins&weight=800&size=40&height+100&pause=1000&width=435&lines=Hey%2CI+Am+Bhabani)](https://git.io/typing-svg)
 </td>
