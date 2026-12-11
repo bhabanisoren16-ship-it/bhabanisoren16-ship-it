@@ -81,7 +81,7 @@
 
 <p align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=bhabanisoren16-ship-it&theme=github-dark"/>
+<img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=bhabanisoren16-ship-it&theme=github-dark"/>
 
 </p>
 
