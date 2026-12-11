@@ -59,9 +59,9 @@
 
 <p align="center">
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api?username=Wizardcoder12&show_icons=true&theme=github_dark&hide_border=true"/>
+<img height="180em" src="https://github-readme-stats.vercel.app/api?username=bhabanisoren16-ship-it&show_icons=true&theme=github_dark&hide_border=true"/>
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Wizardcoder12&layout=compact&theme=github_dark&hide_border=true"/>
+<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=bhabanisoren16-ship-it&layout=compact&theme=github_dark&hide_border=true"/>
 
 </p>
 
@@ -71,7 +71,7 @@
 
 <p align="center">
 
-<img src="https://streak-stats.demolab.com?user=Wizardcoder12&theme=github-dark-blue&hide_border=true"/>
+<img src="https://streak-stats.demolab.com?user=bhabanisoren16-ship-it&theme=github-dark-blue&hide_border=true"/>
 
 </p>
 
@@ -81,7 +81,7 @@
 
 <p align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Wizardcoder12&theme=github-dark"/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=bhabanisoren16-ship-it&theme=github-dark"/>
 
 </p>
 
