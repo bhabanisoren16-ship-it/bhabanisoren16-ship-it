@@ -1,4 +1,4 @@
-"""Fetch fresh profile SVG cards, sync matching totals, and bump README cache version."""
+"""Fetch fresh profile SVG cards, sync matching live totals, and bump README cache version."""
 
 from __future__ import annotations
 
@@ -66,7 +66,14 @@ def fetch_svg(url: str, version: str) -> bytes | None:
 
 
 def extract_total_contributions(streak_svg: bytes | None) -> str | None:
-    """Read live Total Contributions from streak SVG or GitHub contributions page."""
+    """Read live Total Contributions from GitHub profile calendar first, falling back to streak SVG."""
+    cal_bytes = fetch_url(f"https://github.com/users/{USERNAME}/contributions")
+    if cal_bytes:
+        cal_text = cal_bytes.decode("utf-8", errors="ignore")
+        match = re.search(r"([\d,]+)\s+contributions\s+in the last year", cal_text)
+        if match:
+            return match.group(1)
+
     if streak_svg:
         streak_text = streak_svg.decode("utf-8", errors="ignore")
         match = re.search(
@@ -76,14 +83,22 @@ def extract_total_contributions(streak_svg: bytes | None) -> str | None:
         )
         if match:
             return match.group(1)
-
-    cal_bytes = fetch_url(f"https://github.com/users/{USERNAME}/contributions")
-    if cal_bytes:
-        cal_text = cal_bytes.decode("utf-8", errors="ignore")
-        match = re.search(r"([\d,]+)\s+contributions\s+in the last year", cal_text)
-        if match:
-            return match.group(1)
     return None
+
+
+def sync_streak_svg(streak_svg: bytes, total_contributions: str | None) -> bytes:
+    """Ensure streak.svg displays the live GitHub contribution total."""
+    if not total_contributions:
+        return streak_svg
+    text = streak_svg.decode("utf-8", errors="ignore")
+    updated = re.sub(
+        r"(<!-- Total Contributions big number -->.*?<text[^>]*>\s*)([\d,]+)(\s*</text>)",
+        rf"\g<1>{total_contributions}\g<3>",
+        text,
+        count=1,
+        flags=re.DOTALL,
+    )
+    return updated.encode("utf-8")
 
 
 def enrich_stats_svg(stats_svg: bytes, total_contributions: str | None) -> bytes:
@@ -145,8 +160,12 @@ def main() -> None:
     if streak_data is None and (ASSETS_DIR / "streak.svg").exists():
         streak_data = (ASSETS_DIR / "streak.svg").read_bytes()
 
+    total_contributions = extract_total_contributions(streak_data)
+
+    if "streak.svg" in fetched:
+        fetched["streak.svg"] = sync_streak_svg(fetched["streak.svg"], total_contributions)
+
     if "stats.svg" in fetched:
-        total_contributions = extract_total_contributions(streak_data)
         fetched["stats.svg"] = enrich_stats_svg(fetched["stats.svg"], total_contributions)
 
     any_changed = False
