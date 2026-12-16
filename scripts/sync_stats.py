@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
+import os
 import pathlib
 import re
 import urllib.error
@@ -16,7 +18,7 @@ USERNAME = "bhabanisoren16-ship-it"
 CARDS: dict[str, str] = {
     "stats.svg": (
         "https://github-stats-extended.vercel.app/api"
-        f"?username={USERNAME}&show_icons=true&theme=github_dark&hide_border=true"
+        f"?username={USERNAME}&show_icons=true&theme=github_dark&hide_border=true&count_private=true"
     ),
     "top-langs.svg": (
         "https://github-stats-extended.vercel.app/api/top-langs/"
@@ -65,8 +67,42 @@ def fetch_svg(url: str, version: str) -> bytes | None:
     return data
 
 
+def fetch_graphql_contributions(token: str) -> str | None:
+    """Query GitHub GraphQL API with a user PAT to include private contributions."""
+    query = (
+        "query($login: String!) { "
+        "user(login: $login) { contributionsCollection { contributionCalendar { totalContributions } } } "
+        "}"
+    )
+    payload = json.dumps({"query": query, "variables": {"login": USERNAME}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "github-profile-sync/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        total = body["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        return str(total)
+    except (urllib.error.URLError, TimeoutError, KeyError, TypeError, ValueError) as exc:
+        print(f"GraphQL lookup failed, falling back to public calendar: {exc}")
+        return None
+
+
 def extract_total_contributions(streak_svg: bytes | None) -> str | None:
-    """Read live Total Contributions from GitHub profile calendar first, falling back to streak SVG."""
+    """Read live Total Contributions from PAT GraphQL, public GitHub calendar, or streak SVG."""
+    token = os.environ.get("GH_METRICS_TOKEN", "").strip()
+    if token:
+        total = fetch_graphql_contributions(token)
+        if total:
+            return total
+
     cal_bytes = fetch_url(f"https://github.com/users/{USERNAME}/contributions")
     if cal_bytes:
         cal_text = cal_bytes.decode("utf-8", errors="ignore")

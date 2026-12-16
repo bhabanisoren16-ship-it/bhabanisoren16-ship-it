@@ -25,6 +25,8 @@ jobs:
           python-version: "3.12"
 
       - name: Sync profile SVG cards
+        env:
+          GH_METRICS_TOKEN: ${{ secrets.GH_METRICS_TOKEN }}
         run: python scripts/sync_stats.py
 
       - name: Commit updated stats
