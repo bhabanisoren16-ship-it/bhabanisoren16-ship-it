@@ -59,9 +59,9 @@
 
 <p align="center">
 
-<img height="180em" src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/stats.svg?v=20261226192124"/>
+<img height="180em" src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/stats.svg?v=20261227022739"/>
 
-<img height="180em" src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/top-langs.svg?v=20261226192124"/>
+<img height="180em" src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/top-langs.svg?v=20261227022739"/>
 
 </p>
 
@@ -71,7 +71,7 @@
 
 <p align="center">
 
-<img src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/streak.svg?v=20261226192124"/>
+<img src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/streak.svg?v=20261227022739"/>
 
 </p>
 
@@ -81,7 +81,7 @@
 
 <p align="center">
 
-<img src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/activity-graph.svg?v=20261226192124"/>
+<img src="https://raw.githubusercontent.com/bhabanisoren16-ship-it/bhabanisoren16-ship-it/main/assets/activity-graph.svg?v=20261227022739"/>
 
 </p>
 
